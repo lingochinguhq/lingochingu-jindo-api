@@ -1,0 +1,19 @@
+{
+  "name": "jindo-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jindo Manifest V3 Chrome Extension — contextual, multimodal, creator-aware social media translation for Instagram and X",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && bun run scripts/build.ts",
+    "dev": "bun run scripts/build.ts --watch",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.317",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

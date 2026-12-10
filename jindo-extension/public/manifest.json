@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Jindo — Contextual Social Translator",
+  "short_name": "Jindo",
+  "version": "0.1.0",
+  "description": "Creator-aware, multimodal, slang-decoding contextual translation directly inside Instagram and X feeds.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://x.com/*",
+    "http://localhost:8080/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Jindo Translation Settings",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*", "https://x.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
